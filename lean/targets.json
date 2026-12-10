@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-105118-A92A-gerasimov-a254748-twin-prime-mean-no-superdivisor",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $n$, a superdivisor is a positive divisor $k$ of $n$ for which all three divisibility relations hold, where $d=n/k$.\n\n$$d+n\\mid d^d+n,\\qquad d+n\\mid d^n+d,\\qquad d+n\\mid n^d+d.$$\n\nProve that for every twin-prime pair $(p,p+2)$, its arithmetic mean $n=p+1$ has no superdivisor. Equivalently, for every positive divisor $k$ of $p+1$, at least one of the three divisibility relations fails.",
+          "title": "Gerasimov’s OEIS A254748 conjecture on twin-prime means without superdivisors",
+          "value": "The conjecture asserts that the sequence of twin-prime means A014574 is contained in the sequence A254748 of integers without superdivisors. It connects primality of $p$ and $p+2$ with the three exponential divisibility conditions on the divisors of $p+1$."
+        },
+        "zh": {
+          "statement": "设 $n$ 为正整数。若 $k$ 为 $n$ 的正因数，记 $d=n/k$，当以下三个整除关系同时成立时，称 $k$ 为 $n$ 的超因数。\n\n$$d+n\\mid d^d+n,\\qquad d+n\\mid d^n+d,\\qquad d+n\\mid n^d+d.$$\n\n证明每一对孪生素数 $(p,p+2)$ 的算术平均数 $n=p+1$ 都没有超因数。等价地，对 $p+1$ 的每个正因数 $k$，上述三个整除关系至少有一个不成立。",
+          "title": "Gerasimov 的 OEIS A254748 孪生素数均值无超因数猜想",
+          "value": "该猜想断言孪生素数均值数列 A014574 包含于无超因数数列 A254748，即 $p$ 与 $p+2$ 的素性排除了 $p+1$ 的正因数同时满足三个指数整除条件的可能性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Juri-Stepan Gerasimov"
+        ],
+        "locator": "OEIS A254748, COMMENTS (%C), “Conjecture: Average of twin prime pairs (A014574) are zerosuperdivisor numbers.” The NAME (%N) and CROSSREFS (%Y) specify the superdivisor condition, referring to A247477.",
+        "path": "README.md",
+        "prior_credit": "Juri-Stepan Gerasimov is credited as the author of OEIS A254748, dated 7 February 2015. The archive records that revision #26 (22 February 2015) added the twin-prime mean conjecture. TrureTuring proves the complete conjecture in D5.S3.Arith.Congruence.GerasimovTwinPrimeMeanNoSuperdivisor.gerasimov_a254748 at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "e8f66026e645619d704822c94de0db279f4927c0",
+        "sha256": "d97674137ca26af98040145647d378b2a0423c1c5c8f8f2ce8d3b4e06ae24601"
+      },
+      "state": "preparing",
+      "target_digest": "bdba37689f8bf083f5925897b277ec59a0234a5d8b8688ec9c3d293cb48b6a38"
+    }
+  }
 }
