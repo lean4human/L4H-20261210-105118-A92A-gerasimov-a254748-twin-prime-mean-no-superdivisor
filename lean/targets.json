@@ -24,6 +24,30 @@
           "value": "该猜想断言孪生素数均值数列 A014574 包含于无超因数数列 A254748，即 $p$ 与 $p+2$ 的素性排除了 $p+1$ 的正因数同时满足三个指数整除条件的可能性。"
         }
       },
+      "review": {
+        "boundary_cases": "p=2 cannot qualify since 4 is composite. The pair (3,5) qualifies. For each mean the divisor bounds include 1 and n and exclude 0.",
+        "correspondence": {
+          "conclusion": "No eligible k satisfies all three divisibility tests at the arithmetic mean n=p+1.",
+          "correspondence": "The Lean definition substitutes n/k for d and uses conjunction in the printed order. The target universally binds p and k with their respective premises and negates that conjunction.",
+          "definitions": "NAME gives the three exact powers and common divisor. Put d=n/k for each positive divisor k of n. CROSSREFS points to A247477.",
+          "hypotheses": "The smaller member p and p+2 are natural primes. The inner candidate is any natural k satisfying 1 ≤ k and k ∣ p+1.",
+          "reviewer": "site-review-vxfOvHNUlwxa2D-8xs4txq9PVcr4ZhA6wLlsg1HknrI",
+          "scope": "The fourth COMMENT on A014574 is the registered conjecture. The third COMMENT on A000396 is a separate mathematical obligation.",
+          "source_statement": "OEIS A254748 COMMENTS, fourth comment, conjectures all means in A014574 are zerosuperdivisor numbers."
+        },
+        "dependencies": "The frozen Target imports Mathlib for natural arithmetic and primality. A254748IsSuperdivisor is defined locally. The cited TrureTuring theorem is used only by the proof.",
+        "domains": "All variables are natural numbers. n=p+1 is positive and n/k is exact under 1 ≤ k and k ∣ n.",
+        "evidence": {
+          "audit_sha256": "35823f35237187fb9e81e7765d0eb297baf5e3b84679dc31e7285729fed8ad77",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ad307191a55c696fffd5aaf50420faf228b3c2fefcaf78f4c7b2886d56f78a52"
+        },
+        "nonvacuity": "p=3 and k=1 satisfy all target premises. The original predicate is substantive, as the archived example n=3, k=1 satisfies all three tests off the twin-prime mean domain.",
+        "preparer": "site-publication-e8f66026e645619d704822c94de0db279f4927c0",
+        "reviewer": "site-review-vxfOvHNUlwxa2D-8xs4txq9PVcr4ZhA6wLlsg1HknrI",
+        "source_sha256": "d97674137ca26af98040145647d378b2a0423c1c5c8f8f2ce8d3b4e06ae24601",
+        "target_digest": "bdba37689f8bf083f5925897b277ec59a0234a5d8b8688ec9c3d293cb48b6a38"
+      },
       "source": {
         "authors": [
           "Juri-Stepan Gerasimov"
@@ -34,7 +58,7 @@
         "revision": "e8f66026e645619d704822c94de0db279f4927c0",
         "sha256": "d97674137ca26af98040145647d378b2a0423c1c5c8f8f2ce8d3b4e06ae24601"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bdba37689f8bf083f5925897b277ec59a0234a5d8b8688ec9c3d293cb48b6a38"
     }
   }
