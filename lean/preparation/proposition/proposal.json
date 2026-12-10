@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Both $p$ and $p+2$ are prime. Set $n=p+1$.",
+      "id": "twin-prime-mean",
+      "lean_fragment": "∀ p : ℕ, Nat.Prime p → Nat.Prime (p + 2) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The divisors considered satisfy $1\\le k$ and $k\\mid n$, so $d=n/k$ is an exact natural-number quotient.",
+      "id": "positive-exact-divisor",
+      "lean_fragment": "∀ k : ℕ, 1 ≤ k → k ∣ p + 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "d+n\\mid d^d+n",
+      "id": "first-divisibility",
+      "lean_fragment": "(n / k + n) ∣ ((n / k) ^ (n / k) + n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "d+n\\mid d^n+d",
+      "id": "second-divisibility",
+      "lean_fragment": "(n / k + n) ∣ ((n / k) ^ n + n / k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "d+n\\mid n^d+d",
+      "id": "third-divisibility",
+      "lean_fragment": "(n / k + n) ∣ (n ^ (n / k) + n / k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every twin-prime pair $(p,p+2)$, its arithmetic mean $n=p+1$ has no superdivisor. Equivalently, for every positive divisor $k$ of $p+1$, at least one of the three divisibility relations fails.",
+      "id": "no-superdivisor",
+      "lean_fragment": "∀ k : ℕ, 1 ≤ k → k ∣ p + 1 → ¬ A254748IsSuperdivisor (p + 1) k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e8f66026e645619d704822c94de0db279f4927c0",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target makes the two prime premises and the range of positive divisors explicit, then negates the conjunction of the three tests.",
+      "credit": "Juri-Stepan Gerasimov receives credit for the 2015 OEIS entry and conjecture. TrureTuring is credited separately for the fixed theorem gerasimov_a254748.",
+      "motivation": "OEIS A254748 asks whether the means of all twin-prime pairs lie in the class of integers without superdivisors.",
+      "statement": "For a positive integer $n$, a superdivisor is a positive divisor $k$ of $n$ for which all three divisibility relations hold, where $d=n/k$.\n\n$$d+n\\mid d^d+n,\\qquad d+n\\mid d^n+d,\\qquad d+n\\mid n^d+d.$$\n\nProve that for every twin-prime pair $(p,p+2)$, its arithmetic mean $n=p+1$ has no superdivisor. Equivalently, for every positive divisor $k$ of $p+1$, at least one of the three divisibility relations fails.",
+      "title": "Gerasimov’s OEIS A254748 conjecture on twin-prime means without superdivisors"
+    },
+    "zh": {
+      "contribution": "Lean 目标逐一写明两个素性前提和正因数的取值范围，并对三个整除条件的合取取否定。",
+      "credit": "2015 年 OEIS 条目及猜想归 Juri-Stepan Gerasimov。后续完整形式化解答单独归功于 TrureTuring 的固定定理 gerasimov_a254748。",
+      "motivation": "OEIS A254748 猜想每一对孪生素数的算术平均数都属于无超因数数列。",
+      "statement": "设 $n$ 为正整数。若 $k$ 为 $n$ 的正因数，记 $d=n/k$，当以下三个整除关系同时成立时，称 $k$ 为 $n$ 的超因数。\n\n$$d+n\\mid d^d+n,\\qquad d+n\\mid d^n+d,\\qquad d+n\\mid n^d+d.$$\n\n证明每一对孪生素数 $(p,p+2)$ 的算术平均数 $n=p+1$ 都没有超因数。等价地，对 $p+1$ 的每个正因数 $k$，上述三个整除关系至少有一个不成立。",
+      "title": "Gerasimov 的 OEIS A254748 孪生素数均值无超因数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-105118-A92A-gerasimov-a254748-twin-prime-mean-no-superdivisor",
+  "review_scope": {
+    "boundary_cases": "p=2 cannot qualify since 4 is composite. The pair (3,5) qualifies. For each mean the divisor bounds include 1 and n and exclude 0.",
+    "correspondence": {
+      "conclusion": "No eligible k satisfies all three divisibility tests at the arithmetic mean n=p+1.",
+      "correspondence": "The Lean definition substitutes n/k for d and uses conjunction in the printed order. The target universally binds p and k with their respective premises and negates that conjunction.",
+      "definitions": "NAME gives the three exact powers and common divisor. Put d=n/k for each positive divisor k of n. CROSSREFS points to A247477.",
+      "hypotheses": "The smaller member p and p+2 are natural primes. The inner candidate is any natural k satisfying 1 ≤ k and k ∣ p+1.",
+      "reviewer": "site-review-vxfOvHNUlwxa2D-8xs4txq9PVcr4ZhA6wLlsg1HknrI",
+      "scope": "The fourth COMMENT on A014574 is the registered conjecture. The third COMMENT on A000396 is a separate mathematical obligation.",
+      "source_statement": "OEIS A254748 COMMENTS, fourth comment, conjectures all means in A014574 are zerosuperdivisor numbers."
+    },
+    "dependencies": "The frozen Target imports Mathlib for natural arithmetic and primality. A254748IsSuperdivisor is defined locally. The cited TrureTuring theorem is used only by the proof.",
+    "domains": "All variables are natural numbers. n=p+1 is positive and n/k is exact under 1 ≤ k and k ∣ n.",
+    "nonvacuity": "p=3 and k=1 satisfy all target premises. The original predicate is substantive, as the archived example n=3, k=1 satisfies all three tests off the twin-prime mean domain.",
+    "preparer": "site-publication-e8f66026e645619d704822c94de0db279f4927c0",
+    "reviewer": "site-review-vxfOvHNUlwxa2D-8xs4txq9PVcr4ZhA6wLlsg1HknrI",
+    "source_sha256": "d97674137ca26af98040145647d378b2a0423c1c5c8f8f2ce8d3b4e06ae24601",
+    "target_digest": "bdba37689f8bf083f5925897b277ec59a0234a5d8b8688ec9c3d293cb48b6a38"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Juri-Stepan Gerasimov"
+    ],
+    "locator": "OEIS A254748, COMMENTS (%C), “Conjecture: Average of twin prime pairs (A014574) are zerosuperdivisor numbers.” The NAME (%N) and CROSSREFS (%Y) specify the superdivisor condition, referring to A247477.",
+    "path": "README.md",
+    "prior_credit": "Juri-Stepan Gerasimov is credited as the author of OEIS A254748, dated 7 February 2015. The archive records that revision #26 (22 February 2015) added the twin-prime mean conjecture. TrureTuring proves the complete conjecture in D5.S3.Arith.Congruence.GerasimovTwinPrimeMeanNoSuperdivisor.gerasimov_a254748 at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "e8f66026e645619d704822c94de0db279f4927c0",
+    "sha256": "d97674137ca26af98040145647d378b2a0423c1c5c8f8f2ce8d3b4e06ae24601"
+  },
+  "source_digest": "d97674137ca26af98040145647d378b2a0423c1c5c8f8f2ce8d3b4e06ae24601",
+  "sources": {
+    "README.md": {
+      "sha256": "d97674137ca26af98040145647d378b2a0423c1c5c8f8f2ce8d3b4e06ae24601"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The three divisibility conditions for a positive divisor of n in A254748. -/\ndef A254748IsSuperdivisor (n k : ℕ) : Prop :=\n  (n / k + n) ∣ ((n / k) ^ (n / k) + n) ∧\n    (n / k + n) ∣ ((n / k) ^ n + n / k) ∧\n      (n / k + n) ∣ (n ^ (n / k) + n / k)\n\n/-- A254748: every twin-prime mean has no superdivisor. -/\ndef wishpool_target_prop : Prop :=\n  ∀ p : ℕ, Nat.Prime p → Nat.Prime (p + 2) →\n    ∀ k : ℕ, 1 ≤ k → k ∣ p + 1 → ¬ A254748IsSuperdivisor (p + 1) k\n",
+    "state": "preparing",
+    "target_digest": "bdba37689f8bf083f5925897b277ec59a0234a5d8b8688ec9c3d293cb48b6a38"
+  },
+  "target_id": "proposition"
+}
