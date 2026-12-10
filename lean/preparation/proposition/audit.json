@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The possibility p=2 is excluded by the second prime premise since 4 is composite. The pair (3,5) is included.",
+      "clause": "twin-prime-mean",
+      "conclusion": "Each admissible pair gives the single mean p+1 whose positive divisors are then checked.",
+      "definitions": "The second member is p+2 and their arithmetic mean is p+1, used as the first predicate argument on the following Lean line.",
+      "dependencies": "Mathlib supplies natural numbers and Nat.Prime. The target needs no imported sequence implementation or conjecture.",
+      "hypotheses": "Both Nat.Prime premises are retained. There is no extra condition on the index of the pair in A014574.",
+      "nonvacuity": "The twin-prime premises are consistent since p=3 gives primes 3 and 5.",
+      "quantifiers": "The universal natural binder p represents the smaller member of every ordered twin-prime pair.",
+      "scope_and_credit": "This is the universal twin-prime mean claim in OEIS A254748 COMMENTS, credited to the Gerasimov entry of 2015.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positivity premise excludes k=0. Both k=1 and k=p+1 remain eligible and give exact quotients.",
+      "clause": "positive-exact-divisor",
+      "conclusion": "Each positive divisor supplies the quotient d used by the predicate whose negation is required at the mean.",
+      "definitions": "Natural division n/k is exact under positivity and k ∣ n. The definition substitutes this quotient directly in all three expressions.",
+      "dependencies": "The binder relies on the surrounding natural mean and on Mathlib natural divisibility and division.",
+      "hypotheses": "The assumptions 1 ≤ k and k ∣ p+1 implement positive divisibility at n=p+1 with no proper-divisor restriction.",
+      "nonvacuity": "At n=4 from p=3, the divisor k=1 satisfies both inner premises, so the divisor obligation is nonempty.",
+      "quantifiers": "For each prime pair, the inner universal binder ranges over every natural candidate k, restricted by the two premises.",
+      "scope_and_credit": "The divisor restriction comes from the OEIS A254748 NAME definition, specialized to the mean in the fourth COMMENT.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All operands are natural numbers and d+n is positive in the admitted domain, including when k=1 or k=n.",
+      "clause": "first-divisibility",
+      "conclusion": "The first relation is one test in a conjunction, so the target does not require this particular test to fail for every k.",
+      "definitions": "Replacing d by n/k turns the first term into natural divisibility by d+n of d raised to d plus n.",
+      "dependencies": "The conjunct uses ordinary natural exponentiation and divisibility. It draws its quotient from n/k.",
+      "hypotheses": "The same outer prime premises and positive-divisor premises determine n and the exact quotient d.",
+      "nonvacuity": "For p=3 and k=1 the relation tests 8 ∣ 260, which fails. Both the pair and divisor are in scope.",
+      "quantifiers": "The first conjunct is a test on each bound positive divisor k of the given natural mean, with no additional witness.",
+      "scope_and_credit": "The operand order and exponent are those of the first test in A254748 NAME and its A247477 definition cross-reference.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formula still applies when d=1 at k=n. The divisor stays positive and the exponent remains the mean n.",
+      "clause": "second-divisibility",
+      "conclusion": "The second divisibility statement is a conjunct of the superdivisor predicate and can be the relation that fails.",
+      "definitions": "Its exponent is n and its final summand is d=n/k. The common left-hand divisor remains d+n.",
+      "dependencies": "This test uses natural exponentiation, addition and divisibility with the same quotient as the first test.",
+      "hypotheses": "The prime hypotheses fix n=p+1 and the two positive-divisor hypotheses ensure the division defining d is exact.",
+      "nonvacuity": "For p=3 and k=4 the second relation is 5 ∣ 2, which fails on an eligible divisor of the mean.",
+      "quantifiers": "The second test is evaluated for the same n and k as the first test for each admissible pair and divisor.",
+      "scope_and_credit": "The second test is the (n/k)^n + n/k term in A254748 NAME, with the credited A247477 cross-reference.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The third relation can hold at k=n, where d=1 and the right-hand side is n+1. The definition keeps this case.",
+      "clause": "third-divisibility",
+      "conclusion": "The third test is retained in the conjunction, so failing any of the three tests rules out a superdivisor.",
+      "definitions": "Its base is n, its exponent is d=n/k and its additive term is d. The divisor is again d+n.",
+      "dependencies": "The expression depends on the natural mean and exact quotient and uses their ordinary natural power and sum.",
+      "hypotheses": "The important quotient assumptions remain k positive and k dividing the natural mean p+1.",
+      "nonvacuity": "The eligible instance p=3 and k=4 gives 5 ∣ 5 here, while the second conjunct fails on the same instance.",
+      "quantifiers": "The third test applies to the same universally restricted divisor k and introduces no further quantified variable.",
+      "scope_and_credit": "The third conjunct matches n^(n/k) + n/k in A254748 NAME, with A247477 credited as the definition reference.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The least twin-prime mean is 4, and its endpoint divisors 1 and 4 are both within the quantified domain.",
+      "clause": "no-superdivisor",
+      "conclusion": "The conclusion negates simultaneous divisibility for every eligible k, which over natural divisibility is equivalent to at least one test failing.",
+      "definitions": "A superdivisor satisfies all three natural divisibility conditions simultaneously. The predicate names precisely that conjunction.",
+      "dependencies": "The conjecture uses the local predicate and Mathlib natural arithmetic. The separate cited solution is not a dependency of the frozen target.",
+      "hypotheses": "Both prime tests and both positive-divisor tests restrict the inputs before the negated predicate is asserted.",
+      "nonvacuity": "The pair (3,5) and divisor k=1 instantiate the antecedents. The conclusion is substantive since A247477 can be positive off this domain.",
+      "quantifiers": "The universal quantifier on k is inside the universal quantifier on p and follows both prime hypotheses.",
+      "scope_and_credit": "The Gerasimov entry supplies the A014574 conjecture. The later TrureTuring theorem proves this scope. The independent A000396 conjecture is outside it.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ad307191a55c696fffd5aaf50420faf228b3c2fefcaf78f4c7b2886d56f78a52",
+  "repository": "lean4human/L4H-20261210-105118-A92A-gerasimov-a254748-twin-prime-mean-no-superdivisor",
+  "reviewer_operation": "site-review-vxfOvHNUlwxa2D-8xs4txq9PVcr4ZhA6wLlsg1HknrI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Read the complete saved OEIS A254748 entry. NAME defines the common divisor, three powers and all-divisor scope. COMMENTS first identifies the zero-superdivisor class by A247477(n)=0, then explicitly conjectures that twin-prime means belong to that class. The six audited clauses cover the pair, its mean, the exact quotient at every positive divisor, all three divisibility tests and the negation of their conjunction. The separate perfect-number conjecture in the third COMMENT quantifies over A000396 and has its own source coordinate. The partition identity, residue exclusions, examples and code do not supply a complete proof of the twin-prime conjecture in the OEIS entry. The fixed TrureTuring theorem is credited separately as a later solution.",
+  "source_digest": "d97674137ca26af98040145647d378b2a0423c1c5c8f8f2ce8d3b4e06ae24601",
+  "target_id": "proposition"
+}
